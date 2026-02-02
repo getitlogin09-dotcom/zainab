@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sandra - Toothless Approved! 🐉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Question Page - HTTYD Theme */
+ .question-page {
+    min-height: 100vh;
+    background-image:
+        url('https://images.squarespace-cdn.com/content/v1/522614d5e4b02f25c1dfd53c/1606711678086-0AVTX0PHZ8BBGXBXLR6X/how-to-train-disneyscreencaps.com-28.jpg?format=2500w');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Flying Toothless silhouettes */
+        .dragon {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            opacity: 0.2;
+            animation: fly 15s infinite linear;
+        }
+
+        @keyframes fly {
+            0% {
+                left: -100px;
+                transform: translateY(0) rotate(-10deg);
+            }
+            50% {
+                transform: translateY(-50px) rotate(10deg);
+            }
+            100% {
+                left: 110%;
+                transform: translateY(0) rotate(-10deg);
+            }
+        }
+
+        /* Stars in the sky */
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Main Content */
+        .content {
+            text-align: center;
+            z-index: 10;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Toothless Image */
+        .toothless-img {
+            width: 250px;
+            height: 250px;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+        }
+
+        .toothless-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #00d4ff;
+            text-shadow: 0 0 10px #00d4ff, 3px 3px 6px rgba(0, 0, 0, 0.8);
+            margin-bottom: 1.5rem;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px #00d4ff, 3px 3px 6px rgba(0, 0, 0, 0.8);
+            }
+            50% {
+                text-shadow: 0 0 20px #00d4ff, 0 0 30px #00d4ff, 3px 3px 6px rgba(0, 0, 0, 0.8);
+            }
+        }
+
+        .question {
+            font-size: 2rem;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            border: 3px solid #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5), 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Button Container */
+        .button-container {
+            position: relative;
+            width: 500px;
+            height: 100px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        button {
+            padding: 1.2rem 3rem;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            text-transform: uppercase;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            color: white;
+            z-index: 2;
+            border: 3px solid #16a34a;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.15) rotate(-5deg);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.6);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: #94a3b8;
+            position: relative;
+            z-index: 1;
+            border: 3px solid #475569;
+        }
+
+        /* Comment Box - Toothless says... */
+        .comment-box {
+            background: rgba(0, 0, 0, 0.9);
+            border: 3px solid #00d4ff;
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            margin-top: 3rem;
+            max-width: 600px;
+            min-height: 100px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            animation: slideUp 0.5s ease-out;
+            position: relative;
+            z-index: 5;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .toothless-comment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comment-text {
+            font-size: 1.3rem;
+            color: #00d4ff;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Celebration Page - Football Theme */
+        .celebration-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(255, 255, 255, 0.1) 50px,
+                    rgba(255, 255, 255, 0.1) 52px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(255, 255, 255, 0.1) 50px,
+                    rgba(255, 255, 255, 0.1) 52px
+                );
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .celebration-content {
+            text-align: center;
+            z-index: 10;
+            animation: zoomIn 1s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .celebration-content h1 {
+            font-size: 6rem;
+            color: white;
+            text-shadow: 
+                0 0 10px #fbbf24,
+                0 0 20px #f59e0b,
+                4px 4px 8px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+            animation: goal-celebration 1s infinite;
+        }
+
+        @keyframes goal-celebration {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .celebration-emoji {
+            font-size: 3rem;
+            margin: 1rem 0;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .goal-gif {
+            margin: 2rem 0;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .goal-gif img {
+            width: 500px;
+            height: 350px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            border: 5px solid white;
+            object-fit: cover;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Football animations */
+        .football {
+            position: absolute;
+            font-size: 3rem;
+            animation: kick 3s infinite;
+        }
+
+        @keyframes kick {
+            0% {
+                bottom: -50px;
+                left: 10%;
+                transform: rotate(0deg);
+            }
+            50% {
+                bottom: 80%;
+                left: 50%;
+                transform: rotate(360deg);
+            }
+            100% {
+                bottom: 120%;
+                left: 90%;
+                transform: rotate(720deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .question {
+                font-size: 1.5rem;
+                padding: 1.5rem 2rem;
+            }
+            .button-container {
+                width: 300px;
+            }
+            button {
+                padding: 1rem 2rem;
+                font-size: 1.2rem;
+            }
+            .comment-box {
+                max-width: 90%;
+            }
+            .celebration-content h1 {
+                font-size: 3rem;
+            }
+            .celebration-emoji {
+                font-size: 2rem;
+            }
+            .goal-gif img {
+                width: 300px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Question Page -->
+    <div class="question-page" id="questionPage">
+        <div class="content">
+            <!-- Toothless Image -->
+            <div class="toothless-img">
+                <img id="toothlessMainImg" src="https://gifdb.com/images/high/happy-toothless-how-to-train-your-dragon-u6g5itpcipec1au4.webp" alt="Toothless">
+            </div>
+            
+            <h1>Hey Sandra! 💙</h1>
+            <div class="question">
+                Will you be my Valentine? 💕<br>
+                <small style="font-size: 1.2rem; opacity: 0.8;">Toothless thinks you should say yes! 😉</small>
+            </div>
+            <div class="button-container" id="buttonContainer">
+                <button class="yes-btn" onclick="sayYes()">YES! 💚</button>
+                <button class="no-btn" id="noBtn">No 😢</button>
+            </div>
+            
+            <!-- Comment Box -->
+            <div class="comment-box" id="commentBox" style="display: none;">
+                <div class="toothless-comment">
+                    <div class="comment-text" id="commentText">Toothless is watching you...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Page -->
+    <div class="celebration-page hidden" id="celebrationPage">
+        <div class="celebration-content">
+            <h1>⚽ GOOOAAAALLL! ⚽</h1>
+            <div class="celebration-emoji">🎉 She said YES! 🎉</div>
+            <div class="goal-gif">
+                <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHlhb2hvemo1OTRjeGY2aHRrbW9iYmRmOXZpczNxb2M5eTJkODFpNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/hryis7A55UXZNCUTNA/giphy.gif" alt="Goal Celebration">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toothless expressions - happy and sad
+        const happyToothless = 'https://gifdb.com/images/high/happy-toothless-how-to-train-your-dragon-u6g5itpcipec1au4.webp';
+        const sadToothless = 'https://avatarfiles.alphacoders.com/154/thumb-1920-154204.gif';
+
+        // Funny comments when hovering over NO button
+        const funnyComments = [
+            "Really? You're gonna do Toothless like that? 🥺",
+            "Oops! The 'No' button is as slippery as Toothless! 😂",
+            "Wrong choice! Even dragons know better! 🐉",
+            "Nah nah nah! You can't catch me! 😜",
+            "Toothless doesn't approve of that answer! 🙅‍♂️",
+            "Come on Sandra! Don't make me use my plasma blast! 💙",
+            "The 'No' button is trained to avoid fingers! 🏃‍♂️",
+            "Toothless says: 'Are you sure about that?' 🤔",
+            "Nice try! But I'm faster than a Night Fury! ⚡",
+            "Even Hiccup would say YES! What are you doing? 😅",
+            "This button has wings! You can't catch it! 🦅",
+            "Wrong answer! Try the GREEN one! 💚"
+        ];
+
+        const yesComment = "THAT'S MY GIRL! 🥰💚";
+
+        let commentIndex = 0;
+
+        // Create flying dragons with images
+        function createDragons() {
+            const questionPage = document.getElementById('questionPage');
+            for (let i = 0; i < 5; i++) {
+                const dragon = document.createElement('img');
+                dragon.className = 'dragon';
+                dragon.src = 'https://avatarfiles.alphacoders.com/327/thumb-1920-327000.jpg';
+                dragon.style.top = Math.random() * 80 + 10 + '%';
+                dragon.style.animationDelay = i * 3 + 's';
+                dragon.style.animationDuration = (15 + Math.random() * 5) + 's';
+                questionPage.appendChild(dragon);
+            }
+        }
+
+        // Create stars
+        function createStars() {
+            const questionPage = document.getElementById('questionPage');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                questionPage.appendChild(star);
+            }
+        }
+
+        // Create footballs for celebration
+        function createFootballs() {
+            const celebrationPage = document.getElementById('celebrationPage');
+            for (let i = 0; i < 10; i++) {
+                const football = document.createElement('div');
+                football.className = 'football';
+                football.textContent = '⚽';
+                football.style.animationDelay = i * 0.5 + 's';
+                football.style.animationDuration = (3 + Math.random() * 2) + 's';
+                celebrationPage.appendChild(football);
+            }
+        }
+
+        // Show comment box with message
+        function showComment(message, isSad = false) {
+            const commentBox = document.getElementById('commentBox');
+            const commentText = document.getElementById('commentText');
+            const toothlessMainImg = document.getElementById('toothlessMainImg');
+            
+            commentText.textContent = message;
+            commentBox.style.display = 'block';
+            
+            // Change Toothless expression
+            if (isSad) {
+                toothlessMainImg.src = sadToothless;
+            } else {
+                toothlessMainImg.src = happyToothless;
+            }
+        }
+
+        // No button movement
+        const noBtn = document.getElementById('noBtn');
+        const buttonContainer = document.getElementById('buttonContainer');
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+
+        function moveButton(e) {
+            e.preventDefault();
+            
+            // Show funny comment with sad Toothless
+            showComment(funnyComments[commentIndex], true);
+            commentIndex = (commentIndex + 1) % funnyComments.length;
+            
+            // Get viewport dimensions
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            // Calculate safe boundaries (avoiding edges and comment box)
+            const margin = 50;
+            const maxX = viewportWidth - btnWidth - margin;
+            const maxY = viewportHeight - btnHeight - margin - 150; // Extra space for comment box
+            
+            // Generate random position
+            let randomX = Math.random() * (maxX - margin) + margin;
+            let randomY = Math.random() * (maxY - margin) + margin;
+            
+            // Make button position absolute and move it
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transform = 'none';
+        }
+
+        // Yes button hover
+        document.querySelector('.yes-btn').addEventListener('mouseover', function() {
+            showComment(yesComment, false);
+        });
+
+        // Yes button action
+        function sayYes() {
+            document.getElementById('questionPage').classList.add('hidden');
+            document.getElementById('celebrationPage').classList.remove('hidden');
+            createFootballs();
+        }
+
+    </script>
+</body>
+</html>
